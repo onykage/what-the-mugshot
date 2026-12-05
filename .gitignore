@@ -1,0 +1,7 @@
+release/
+dist/
+node_modules/
+# Character art belongs to its owners (see NOTICE.md) and is not part of the
+# GPL source; only the folder README is tracked.
+assets/characters/*
+!assets/characters/README.md

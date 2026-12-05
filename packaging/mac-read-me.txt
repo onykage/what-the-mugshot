@@ -1,0 +1,16 @@
+What the Mugshot for macOS
+by The Super Geek, https://thesupergeek.com
+
+This app isn't notarized by Apple, so macOS asks before running it the first time.
+
+1. Drag "What the Mugshot" to your Applications folder (or anywhere you like).
+2. Right-click it and choose Open, then click Open in the warning.
+
+If macOS says the app "is damaged" or "can't be opened", open Terminal and run:
+
+    xattr -cr "/Applications/What the Mugshot.app"
+
+Then open it again. After the first launch it opens normally.
+
+Pick the right download: WhatTheMugshot-macOS-arm64 for Apple Silicon (M1 and
+newer), WhatTheMugshot-macOS-x64 for Intel Macs.

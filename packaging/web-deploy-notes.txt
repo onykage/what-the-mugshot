@@ -1,0 +1,51 @@
+What the Mugshot {{VERSION}}: web deployment notes
+===================================================
+
+Target address: https://thesupergeek.com{{WEB_PATH}}
+
+The what-the-mugshot/ folder is the whole game as static files: no server code,
+no database, nothing to install. Its index.html has <base href="{{WEB_PATH}}">,
+so it must be served from exactly that path. (To build for another path, run
+./package-release.sh /other/path/ in the mugshot project.)
+
+Keep this note out of the public folder: everything inside public/ is served
+to visitors.
+
+To do on the site (Next.js) when deploying officially
+------------------------------------------------------
+
+1. Copy the folder:
+     what-the-mugshot/  ->  public/games/what-the-mugshot/
+
+1b. Download button (computers only): copy the release's download-kit/ folder
+    (one level up from web/) to the server's
+      storage/games/what-the-mugshot/current/
+    The site's /api/games/what-the-mugshot/downloads route lists the packages
+    and zips the chosen one per request, so nothing big goes in public/ or git.
+    ./deploy-to-site.sh does this for the local site project.
+
+2. proxy.ts: add "/games" to publicPaths.
+   Without it, visitors to /games/what-the-mugshot are redirected to the login
+   page. (The game's own files already pass, because their paths contain a
+   "." and proxy.ts lets those through.)
+
+3. next.config.mjs: serve the folder's index.html at the page address, e.g.
+
+     async rewrites() {
+       return [
+         { source: "/games/what-the-mugshot", destination: "/games/what-the-mugshot/index.html" },
+       ]
+     },
+
+   Next.js strips trailing slashes, so "/games/what-the-mugshot/" redirects to
+   the address above and gets the same page.
+
+Already checked
+---------------
+- Works under the site's current Content-Security-Policy and security headers
+  (tested with the exact header values from next.config.mjs).
+- Loads with or without the trailing slash, once step 3 is in place.
+- Makes no requests outside its own folder: fonts, images and sounds are all
+  local or generated in the browser.
+- public/sw.js leaves it alone except for normal page caching of the
+  navigation.

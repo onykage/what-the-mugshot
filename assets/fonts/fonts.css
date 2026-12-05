@@ -1,0 +1,17 @@
+/* Bundled so the game runs offline. Both fonts are SIL Open Font License 1.1
+   (Big Shoulders by Patric King, Bricolage Grotesque by Mathieu Triay). */
+@font-face {
+  font-family: "Big Shoulders Display";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("big-shoulders-display.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("bricolage-grotesque.woff2") format("woff2");
+}

@@ -1,0 +1,81 @@
+{
+  "name": "what-the-mugshot",
+  "productName": "What the Mugshot",
+  "version": "1.2.0",
+  "description": "Describe, draw and guess party game by Brandan & Katie, digital version by The Super Geek",
+  "author": {
+    "name": "The Super Geek",
+    "url": "https://thesupergeek.com"
+  },
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "main": "main.js",
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "electron": "44.4.5",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.thesupergeek.whatthemugshot",
+    "productName": "What the Mugshot",
+    "copyright": "Copyright © 2026 The Super Geek — https://thesupergeek.com",
+    "directories": {
+      "output": "out",
+      "buildResources": "icons"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "share.js",
+      "game/**/*",
+      "LICENSE",
+      "NOTICE.md"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "icons/app-icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "WhatTheMugshot-Windows.exe",
+      "unpackDirName": "WhatTheMugshot"
+    },
+    "linux": {
+      "icon": "icons/app-icon.png",
+      "category": "Game",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WhatTheMugshot-Linux-x64.AppImage"
+    },
+    "mac": {
+      "icon": "icons/app-icon.png",
+      "category": "public.app-category.games",
+      "identity": null,
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    }
+  },
+  "homepage": "https://thesupergeek.com"
+}

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#17123a" />
+    <title>What the Mugshot</title>
+    <meta name="description" content="Describe, draw and guess party game by Brandan &amp; Katie, for 2 players or two teams." />
+    <link rel="icon" type="image/png" href="assets/brand/mugshot-icon.png" />
+    <link rel="apple-touch-icon" href="assets/brand/mugshot-icon-180.png" />
+    <link rel="stylesheet" href="assets/fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css?v=11" />
+  </head>
+  <body>
+    <div class="siren" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="top-bar">
+        <a class="wordmark" href="./" title="Back to the start">What the Mugshot</a>
+        <div id="scoreboard" class="scoreboard" hidden>
+          <span class="score score--a"><span class="score-name">Team A</span> <b id="scoreA" data-short="A">0</b></span>
+          <span class="score score--b"><span class="score-name">Team B</span> <b id="scoreB" data-short="B">0</b></span>
+        </div>
+        <div class="nav-actions">
+          <button id="openRules" class="icon-button" type="button"><span class="label-long">How to play</span><span class="label-short">Rules</span></button>
+          <button id="downloadNav" class="icon-button download-nav" type="button" hidden aria-label="Download the desktop app"><span class="label-long">Download</span><svg class="label-short" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button id="openSettings" class="icon-button" type="button" aria-label="Settings"><span class="label-long">Settings</span><svg class="label-short gear" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4L10.7 6a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg></button>
+          <button id="musicToggle" class="icon-button icon-only" type="button" aria-pressed="true" aria-label="Sound on" title="Mute or unmute all sound">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section id="setupScreen" class="screen setup-screen">
+        <div class="setup-side">
+          <h1 class="title">
+            <span>What</span><span>the</span><span>Mugshot</span>
+          </h1>
+          <p id="intro" class="intro">One team describes the suspect. The other team draws and guesses. Then the device changes hands.</p>
+
+          <div class="mode-picker" role="radiogroup" aria-labelledby="modeLabel">
+            <span id="modeLabel" class="stepper-label">Players</span>
+            <button type="button" role="radio" data-mode="duo" aria-checked="false" aria-label="2 players">2</button>
+            <button type="button" role="radio" data-mode="teams" aria-checked="true" aria-label="4 or more players, in two teams">4+</button>
+          </div>
+
+          <div class="settings">
+            <div class="stepper">
+              <span class="stepper-label" id="roundCountLabel">Suspects</span>
+              <button type="button" data-step="roundCount" data-delta="-2" aria-label="Fewer suspects">−</button>
+              <input id="roundCount" type="number" min="2" max="30" step="2" value="6" aria-labelledby="roundCountLabel" />
+              <button type="button" data-step="roundCount" data-delta="2" aria-label="More suspects">+</button>
+            </div>
+            <div class="stepper">
+              <span class="stepper-label" id="roundMinutesLabel">Minutes each</span>
+              <button type="button" data-step="roundMinutes" data-delta="-0.5" aria-label="Less time">−</button>
+              <input id="roundMinutes" type="number" min="0.5" max="60" step="0.5" value="5" aria-labelledby="roundMinutesLabel" />
+              <button type="button" data-step="roundMinutes" data-delta="0.5" aria-label="More time">+</button>
+            </div>
+          </div>
+          <p class="settings-note">Each suspect is one round. Suspects come in pairs so both sides guess the same number of times.</p>
+
+          <button id="blindDraw" class="switch" type="button" role="switch" aria-checked="true">
+            <span class="switch-track" aria-hidden="true"></span>
+            <span class="switch-text">
+              <span class="switch-label">Blind draw</span>
+              <span class="switch-note">On: picks stay face down. Off: each pick flips to show who was booked.</span>
+            </span>
+          </button>
+
+          <div id="pickOverlay" class="pick-overlay" hidden>
+            <div class="pick-card">
+              <p class="pick-status">Booking suspect <b id="pickNumber">1</b> of <b id="pickTotal">6</b></p>
+              <p id="pickName" class="pick-name" aria-live="polite"></p>
+              <button id="skipPicks" class="chip-button" type="button">Skip the lineup</button>
+            </div>
+          </div>
+
+          <p id="setupError" class="error-message" role="alert"></p>
+          <button id="startGame" class="big-button start-button" type="button">Start the game</button>
+
+        </div>
+
+        <div class="pool-side">
+          <div class="pool-heading">
+            <p><strong id="selectedCount">20</strong> of 30 in the pool</p>
+            <div class="pool-actions">
+              <button id="randomizePool" class="chip-button" type="button">Shuffle the pool</button>
+              <button id="toggleAll" class="chip-button" type="button">Select all</button>
+              <button id="toggleFaces" class="chip-button" type="button" aria-pressed="true">Hide faces</button>
+            </div>
+          </div>
+          <div id="characterPool" class="character-pool" aria-label="Character pool"></div>
+        </div>
+
+      </section>
+
+      <section id="handoffScreen" class="screen handoff-screen" hidden>
+        <p class="handoff-round">Round <b id="handoffRound">1</b> of <b id="handoffTotal">6</b></p>
+        <h2 id="handoffTitle" class="handoff-title">Team A describes</h2>
+        <div class="handoff-grid">
+          <div class="handoff-card handoff-card--describe">
+            <p class="handoff-card-title">Hand the device to <span id="describeTeam">Team A</span></p>
+            <p id="describeHint" class="handoff-names">Only you see the suspect. Describe them so the drawer can sketch them and the guesser can name them.</p>
+          </div>
+          <div class="handoff-card handoff-card--guess">
+            <p class="handoff-card-title"><span id="guessTeam">Team B</span>, look away from the screen</p>
+            <p class="role role--drawer"><span id="drawerName" class="role-name">Player 1</span> <span id="drawerJob">draws</span></p>
+            <p id="guesserLine" class="role"><span id="guesserName" class="role-name">Player 2</span> guesses</p>
+          </div>
+        </div>
+        <button id="revealSuspect" class="big-button" type="button">Show the suspect</button>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen" hidden>
+        <div class="game-bar">
+          <p>Round <strong id="roundNumber">1</strong> of <span id="roundTotal">6</span>. <span id="describingNote" class="describing-note"></span></p>
+          <button id="endGame" class="chip-button" type="button">End game</button>
+        </div>
+        <div id="stage" class="stage">
+          <div class="lineup-wall">
+            <img id="portraitImage" class="stage-image" alt="" />
+            <span id="portraitInitials" class="stage-initials"></span>
+          </div>
+          <div class="booking">
+            <div class="placard">
+              <span id="bookingNumber" class="booking-number"></span>
+              <h2 id="characterName"></h2>
+              <div class="off-limits">
+                <p>Don’t say</p>
+                <ul id="offLimits" class="taboo-list"></ul>
+                <p>or any color, or where to find them.</p>
+              </div>
+            </div>
+            <div id="timer" class="timer" aria-live="off">05:00</div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <button id="guessedIt" class="big-button" type="button">They guessed it</button>
+            <div class="round-controls">
+              <button id="pauseTimer" class="chip-button" type="button">Pause</button>
+              <button id="skipRound" class="chip-button" type="button">Skip with no point</button>
+            </div>
+            <p class="hint">Space pauses and resumes.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultScreen" class="screen between-screen" hidden>
+        <img id="resultImage" class="between-image" alt="" />
+        <h2 id="resultTitle">Got it</h2>
+        <p id="resultCopy"></p>
+        <button id="nextRound" class="big-button" type="button">Next round</button>
+      </section>
+
+      <section id="completeScreen" class="screen between-screen" hidden>
+        <h2 id="winnerTitle">Team A wins</h2>
+        <p id="winnerCopy"></p>
+        <div id="finalLineup" class="final-lineup"></div>
+        <button id="playAgain" class="big-button" type="button">Play again</button>
+      </section>
+    </main>
+
+    <dialog id="rulesDialog" class="rules-dialog" aria-labelledby="rulesTitle">
+      <div class="rules-head">
+        <h2 id="rulesTitle">How to play</h2>
+        <button id="closeRules" class="chip-button" type="button" autofocus>Got it</button>
+      </div>
+      <p id="rulesMode" class="rules-mode"></p>
+      <ol data-rules="teams">
+        <li>Split into Team A and Team B at random. Each round, one team describes and the other team draws and guesses.</li>
+        <li>Each round the game picks which of the guessing team’s players draws (player 1 or player 2) and which one guesses. Only the describing team looks at the screen.</li>
+        <li>The describers talk. The drawer draws what they hear, and the guesser names the suspect from the drawing.</li>
+        <li>A correct guess before time runs out scores the guessing team a point. If time runs out, nobody scores.</li>
+        <li>Pass the device to the other team and swap jobs. Most points after the last round wins.</li>
+      </ol>
+      <ol data-rules="duo" hidden>
+        <li>There are no teams: Player 1 and Player 2 take turns.</li>
+        <li>Each round, one player looks at the screen and describes the suspect. The other doesn’t look, and draws and guesses at the same time.</li>
+        <li>A correct guess before time runs out scores a point for the guesser. If time runs out, nobody scores.</li>
+        <li>Pass the device over and swap jobs every round. Most points after the last round wins.</li>
+      </ol>
+      <p class="rules-heading">Ties</p>
+      <ul>
+        <li>If the points are tied, the side whose correct guesses took the least total time wins. Skipped rounds, and rounds where time ran out, add no time.</li>
+      </ul>
+      <p class="rules-heading">When you describe</p>
+      <ul>
+        <li>Describe them as accurately as you can: hair, face, expression, clothes, build.</li>
+        <li>Don’t say any colors.</li>
+        <li>Don’t say any word from their name.</li>
+        <li>Don’t say where to find them: no show, movie or game.</li>
+        <li>Don’t say any word the game lists for that suspect. It shows the words from their name, where they come from, and the details that would give them away, like “suit” or “dog.”</li>
+        <li>It’s the other side’s point on the line, but you still have to describe them accurately.</li>
+      </ul>
+    </dialog>
+
+    <dialog id="settingsDialog" class="rules-dialog settings-dialog" aria-label="Settings and about">
+      <div class="rules-head">
+        <div class="panel-tabs" role="tablist" aria-label="Settings and about">
+          <button id="tab-settings" type="button" role="tab" aria-selected="true" aria-controls="panel-settings">Settings</button>
+          <button id="tab-about" type="button" role="tab" aria-selected="false" aria-controls="panel-about" tabindex="-1">About</button>
+        </div>
+        <button id="closeSettings" class="chip-button" type="button" autofocus>Done</button>
+      </div>
+
+      <div id="panel-settings" role="tabpanel" aria-labelledby="tab-settings">
+      <section class="settings-section" aria-labelledby="soundHeading">
+        <p id="soundHeading" class="rules-heading">Sound</p>
+        <div class="volume-row" data-bus="master">
+          <label for="vol-master">Master</label>
+          <input id="vol-master" type="range" min="0" max="100" step="5" />
+          <output for="vol-master"></output>
+          <button type="button" class="mini-switch" role="switch" aria-checked="true" aria-label="Master sound"></button>
+        </div>
+        <div class="volume-row" data-bus="music">
+          <label for="vol-music">Music</label>
+          <input id="vol-music" type="range" min="0" max="100" step="5" />
+          <output for="vol-music"></output>
+          <button type="button" class="mini-switch" role="switch" aria-checked="true" aria-label="Music"></button>
+        </div>
+        <div class="volume-row" data-bus="sfx">
+          <label for="vol-sfx">Sound effects</label>
+          <input id="vol-sfx" type="range" min="0" max="100" step="5" />
+          <output for="vol-sfx"></output>
+          <button type="button" class="mini-switch" role="switch" aria-checked="true" aria-label="Sound effects"></button>
+        </div>
+      </section>
+
+      <section id="shareSection" class="settings-section share" aria-labelledby="shareHeading" hidden>
+        <p id="shareHeading" class="rules-heading">Play on phones and tablets</p>
+        <div class="share-toggle">
+          <span>
+            <span class="share-label">Share on this network</span>
+            <span class="share-note">Phones on the same Wi-Fi can open the game in their browser. Each device plays its own game.</span>
+          </span>
+          <button id="shareSwitch" type="button" class="mini-switch" role="switch" aria-checked="false" aria-label="Share on this network"></button>
+        </div>
+        <div id="shareCard" class="share-card" hidden>
+          <img id="shareQr" class="share-qr" alt="QR code for the game's network link" width="180" height="180" />
+          <div class="share-details">
+            <p class="share-scan">Scan with a phone camera, or type this into its browser:</p>
+            <a id="shareLink" class="share-link" href="#" target="_blank" rel="noopener"></a>
+            <button id="shareCopy" type="button" class="chip-button">Copy link</button>
+            <dl class="share-facts">
+              <dt>IP address</dt><dd id="shareIp"></dd>
+              <dt>Port</dt><dd id="sharePort"></dd>
+            </dl>
+            <p id="shareOther" class="share-other" hidden></p>
+          </div>
+        </div>
+        <p id="shareStatus" class="share-status" role="status"></p>
+      </section>
+
+      </div>
+
+      <div id="panel-about" class="about" role="tabpanel" aria-labelledby="tab-about" hidden>
+        <p class="about-title">What the Mugshot <span id="appVersion" class="about-version"></span></p>
+        <p>A party game created by <strong>Brandan &amp; Katie</strong>.</p>
+        <p>Built by <strong>The Super Geek</strong> and <strong>Claude</strong>.</p>
+        <dl class="credits">
+          <dt>Game creators</dt>
+          <dd>Brandan &amp; Katie</dd>
+          <dt>Design Administrator</dt>
+          <dd>Chlea</dd>
+          <dt>Digital version and direction</dt>
+          <dd>The Super Geek</dd>
+          <dt>Code, design, sound and music</dt>
+          <dd>Claude by Anthropic, working with The Super Geek</dd>
+          <dt>Fonts</dt>
+          <dd>Big Shoulders Display by Patric King and Bricolage Grotesque by Mathieu Triay, both under the SIL Open Font License</dd>
+          <dt>Desktop app</dt>
+          <dd>Built with Electron; QR codes by node-qrcode</dd>
+          <dt>Characters</dt>
+          <dd>All characters belong to their respective owners.</dd>
+        </dl>
+        <p class="about-links"><a href="https://thesupergeek.com" target="_blank" rel="noopener">thesupergeek.com</a></p>
+        <p class="about-license">This digital version is free software under the GNU GPL, version 3 or later.</p>
+      </div>
+    </dialog>
+
+    <dialog id="downloadDialog" class="rules-dialog download-dialog" aria-labelledby="downloadTitle">
+      <div class="rules-head">
+        <h2 id="downloadTitle">Download</h2>
+        <button id="closeDownloads" class="chip-button" type="button" autofocus>Close</button>
+      </div>
+      <p>Choose your computer. Each download contains only that app package, the source code, and its README and license notices.</p>
+      <div id="downloadOptions" class="download-options"></div>
+    </dialog>
+
+    <dialog id="confirmEnd" class="confirm">
+      <h2>End this game?</h2>
+      <p>The scores and the rest of the lineup will be lost.</p>
+      <div class="confirm-actions">
+        <button id="keepPlaying" type="button" class="chip-button" autofocus>Keep playing</button>
+        <button id="confirmEndGame" type="button" class="big-button">End game</button>
+      </div>
+    </dialog>
+    <a class="brand-badge" href="https://thesupergeek.com" target="_blank" rel="noopener" title="The Super Geek" aria-label="The Super Geek: open thesupergeek.com">
+      <img src="assets/brand/supergeek-glasses.png" alt="" width="160" height="62" />
+    </a>
+
+    <script src="app.js?v=11"></script>
+  </body>
+</html>
